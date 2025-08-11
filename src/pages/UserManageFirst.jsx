@@ -255,8 +255,6 @@
 
 
 
-
-
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Sidebar from '../components/Sidebar';
@@ -264,6 +262,8 @@ import Footer from '../components/Footer';
 import CreateUserForm from '../components/CreateUserForm';
 import { Eye, EyeOff, Clipboard, Eye as ViewIcon, Edit2, Trash2 } from 'lucide-react';
 import img1 from '../assets/group.png';
+import ViewDetailsPopup from '../components/ViewDetailsPopup';
+
 
 function UserManageFirst() {
   const [showForm, setShowForm] = useState(false);
@@ -273,7 +273,11 @@ function UserManageFirst() {
 
   const [visiblePasswords, setVisiblePasswords] = useState({});
   const [selectedUserId, setSelectedUserId] = useState(null);
-  const [copiedId, setCopiedId] = useState(null);               // <--- NEW
+  const [copiedId, setCopiedId] = useState(null);              // <--- NEW
+  const [viewPopupOpen, setViewPopupOpen] = useState(false);
+  const [selectedUserDetails, setSelectedUserDetails] = useState(null);
+  
+// ---------------------------------------Api------------------------------------------------------------------------------------------------
 
   useEffect(() => {
     async function fetchUsers() {
@@ -292,6 +296,20 @@ function UserManageFirst() {
 
   if (loading) return <p>Loading users...</p>;
   if (error) return <p>{error}</p>;
+
+
+  const handleViewClick = async (id) => {
+    try {
+      const res = await axios.get(`http://localhost:8080/api/users/${id}`);
+      setSelectedUserDetails(res.data);
+      setViewPopupOpen(true);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      alert("Failed to load user details");
+    }
+  };
+
+// -------------------------------------------------------------------------------------------------------------------------------------------
 
   const togglePasswordVisibility = (id) => {
     setVisiblePasswords((prev) => ({
@@ -424,9 +442,18 @@ function UserManageFirst() {
                         {/* Action buttons */}
                         <td className="px-6 py-4 text-center border border-gray-300">
                           <div className="flex justify-center space-x-2">
-                            <button className="bg-blue-600 text-white text-xs px-3 py-1.5 rounded hover:bg-blue-700 flex items-center space-x-1">
-                              <ViewIcon size={14}/><span>View</span>
+                            
+                           <button
+                              className="bg-blue-600 text-white text-xs px-3 py-1.5 rounded hover:bg-blue-700 flex items-center space-x-1"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleViewClick(user.id);
+                              }}
+                            >
+                              <ViewIcon size={14} />
+                              <span>View</span>
                             </button>
+
                             <button className="bg-yellow-500 text-white text-xs px-3 py-1.5 rounded hover:bg-yellow-600 flex items-center space-x-1">
                               <Edit2 size={14}/><span>Edit</span>
                             </button>
@@ -439,10 +466,18 @@ function UserManageFirst() {
                     ))}
                   </tbody>
                 </table>
+
               </div>
             </div>
           </div>
         </main>
+
+        
+        <ViewDetailsPopup
+          isOpen={viewPopupOpen}
+          onClose={() => setViewPopupOpen(false)}
+          details={selectedUserDetails}
+        />
 
         <div className="sticky bottom-0 bg-white border-t shadow-sm">
           <Footer />
@@ -453,6 +488,8 @@ function UserManageFirst() {
 }
 
 export default UserManageFirst;
+
+
 
 
 
