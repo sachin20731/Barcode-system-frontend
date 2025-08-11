@@ -6,7 +6,7 @@ const ViewDetailsPopup = ({ isOpen, onClose, details }) => {
 
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-center z-50">
-      <div className="bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative animate-fadeIn">
+      <div className="bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative animate-fadeIn  ">
         
         {/* Close Button */}
         <button
@@ -17,7 +17,7 @@ const ViewDetailsPopup = ({ isOpen, onClose, details }) => {
         </button>
 
         {/* Title */}
-        <h2 className="text-xl font-bold text-gray-800 mb-4">User Details</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4  flex justify-between  bg-blue-100">User Details</h2>
 
         {/* Details */}
         <div className="space-y-3">

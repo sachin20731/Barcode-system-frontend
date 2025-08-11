@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import ResetPassword from './pages/ResetPassword';
 import UserManage from './pages/UserManage';
 import UserManageFirst from './pages/UserManageFirst';
+import UserAccess from './pages/UserAccess';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/resetpassword" element={<ResetPassword/>} />
         <Route path="/login" element={<Home />} />
         <Route path="/usermanage" element={<UserManageFirst/>} />
+        <Route path="/useraccess" element={<UserAccess/>} />
       </Routes>
     </BrowserRouter>
   );

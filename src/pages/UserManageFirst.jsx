@@ -263,6 +263,7 @@ import CreateUserForm from '../components/CreateUserForm';
 import { Eye, EyeOff, Clipboard, Eye as ViewIcon, Edit2, Trash2 } from 'lucide-react';
 import img1 from '../assets/group.png';
 import ViewDetailsPopup from '../components/ViewDetailsPopup';
+import EditUser from '../components/EditUser';
 
 
 function UserManageFirst() {
@@ -276,6 +277,9 @@ function UserManageFirst() {
   const [copiedId, setCopiedId] = useState(null);              // <--- NEW
   const [viewPopupOpen, setViewPopupOpen] = useState(false);
   const [selectedUserDetails, setSelectedUserDetails] = useState(null);
+
+  const [editPopupOpen, setEditPopupOpen] = useState(false);
+  const [userToEdit, setUserToEdit] = useState(null);
   
 // ---------------------------------------Api------------------------------------------------------------------------------------------------
 
@@ -308,6 +312,18 @@ function UserManageFirst() {
       alert("Failed to load user details");
     }
   };
+
+  const handleEditClick = async (id) => {
+  try {
+    const res = await axios.get(`http://localhost:8080/api/users/${id}`);
+    setUserToEdit(res.data);
+    setEditPopupOpen(true);
+  } catch (error) {
+    console.error("Error fetching user:", error);
+    alert("Failed to load user details for editing");
+  }
+};
+
 
 // -------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -454,9 +470,17 @@ function UserManageFirst() {
                               <span>View</span>
                             </button>
 
-                            <button className="bg-yellow-500 text-white text-xs px-3 py-1.5 rounded hover:bg-yellow-600 flex items-center space-x-1">
-                              <Edit2 size={14}/><span>Edit</span>
+                            <button
+                              className="bg-yellow-500 text-white text-xs px-3 py-1.5 rounded hover:bg-yellow-600 flex items-center space-x-1"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleEditClick(user.id);
+                              }}
+                            >
+                              <Edit2 size={14} />
+                              <span>Edit</span>
                             </button>
+
                             <button className="bg-red-600 text-white text-xs px-3 py-1.5 rounded hover:bg-red-700 flex items-center space-x-1">
                               <Trash2 size={14}/><span>Delete</span>
                             </button>
@@ -478,6 +502,25 @@ function UserManageFirst() {
           onClose={() => setViewPopupOpen(false)}
           details={selectedUserDetails}
         />
+
+          {/* Popup Edit Form */}
+          {editPopupOpen && userToEdit && (
+            <div className="fixed inset-0 z-50 flex bg-black/30 items-center justify-center backdrop-blur-sm">
+              <EditUser
+                userId={userToEdit.id}
+                initialData={userToEdit}
+                onSave={(updatedUser) => {
+                  setUsers(users.map(u => u.id === updatedUser.id ? updatedUser : u));
+                  setEditPopupOpen(false);
+                  setUserToEdit(null);
+                }}
+                onClose={() => {
+                  setEditPopupOpen(false);
+                  setUserToEdit(null);
+                }}
+              />
+            </div>
+          )}
 
         <div className="sticky bottom-0 bg-white border-t shadow-sm">
           <Footer />

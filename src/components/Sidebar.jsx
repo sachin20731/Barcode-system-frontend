@@ -128,6 +128,9 @@ const Sidebar = () => {
         <SidebarLink to="/reports" icon={<BarChart2 size={18} />} label="Reports" />
         <SidebarLink to="/security" icon={<Shield size={18} />} label="Enter Package Details" />
         <SidebarLink to="/settings" icon={<ScanBarcode size={18} />} label="Scan Barcode" />
+        {role === 'Admin' && (
+          <SidebarLink to="/useraccess" icon={<User size={18} />} label="User Access" />
+        )}
       </nav>
 
       <div className="px-4 py-4 mt-auto">
