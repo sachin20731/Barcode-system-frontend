@@ -251,12 +251,15 @@ import { CheckCircle, XCircle, PlusCircle } from "lucide-react";
 import axios from "axios";
 import Sidebar from "../components/Sidebar";
 import Footer from "../components/Footer";
-import img1 from "../assets/group.png"; // replace with your actual icon
+import img1 from "../assets/group.png"; 
+import UserAccessPopup from "../components/UserAccessPopup.jsx";
 
 function UserAccessPage() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   useEffect(() => {
     axios
@@ -381,13 +384,24 @@ function UserAccessPage() {
                           {renderIcon(user.scanBarcode)}
                         </td>
                         <td className="px-6 py-4 text-center border border-gray-300">
-                          <button
+                          {/* <button
                             onClick={() => console.log("Clicked on", user.username)}
                             className="text-blue-600 hover:text-blue-800 flex items-center justify-center mx-auto p-1 rounded"
                             aria-label={`Manage access for ${user.username}`}
                           >
                             <PlusCircle className="w-6 h-6" />
-                          </button>
+                          </button> */}
+
+
+                            <button
+                                onClick={() => {
+                                    setSelectedUser(user);
+                                    setIsPopupOpen(true);
+                                }}
+                                className="text-blue-600 hover:text-blue-800 flex items-center justify-center mx-auto p-1 rounded"
+                                >
+                                <PlusCircle className="w-6 h-6" />
+                            </button>
                         </td>
                       </tr>
                     ))
@@ -406,6 +420,19 @@ function UserAccessPage() {
             </div>
           )}
         </main>
+
+        <UserAccessPopup
+            isOpen={isPopupOpen}
+            onClose={(shouldRefresh) => {
+                setIsPopupOpen(false);
+                setSelectedUser(null);
+                if (shouldRefresh) {
+                // re-fetch users
+                axios.get("http://localhost:8080/api/users/all").then(res => setUsers(res.data));
+                }
+            }}
+            user={selectedUser}
+        />
 
         {/* Footer */}
         <div className="sticky bottom-0 bg-white border-t shadow-sm">
