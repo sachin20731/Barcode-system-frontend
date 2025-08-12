@@ -5,6 +5,9 @@ import Dashboard from './pages/Dashboard';
 import ResetPassword from './pages/ResetPassword';
 import UserManage from './pages/UserManage';
 import UserManageFirst from './pages/UserManageFirst';
+import BarCodeWelcomePage from './pages/BarCodeWelcomePage';
+import BarCodeScanningTips from './pages/BarCodeScanningTips';
+
 
 function App() {
   return (
@@ -15,6 +18,10 @@ function App() {
         <Route path="/resetpassword" element={<ResetPassword/>} />
         <Route path="/login" element={<Home />} />
         <Route path="/usermanage" element={<UserManageFirst/>} />
+        <Route path="/usermanage/:id" element={<UserManage />} />
+        <Route path="/BarCodeWelcomePage" element={<BarCodeWelcomePage />} />
+        <Route path="/BarCodeScanningTips" element={<BarCodeScanningTips />} />
+        {/* Add more routes as needed */}
       </Routes>
     </BrowserRouter>
   );

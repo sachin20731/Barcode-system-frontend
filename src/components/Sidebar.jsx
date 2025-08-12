@@ -108,8 +108,8 @@ import { NavLink } from 'react-router-dom';
 
 const Sidebar = () => {
   // get logged-in user
-  const storedUser = JSON.parse(localStorage.getItem('user'));
-  const role = storedUser?.role;
+  // const storedUser = JSON.parse(localStorage.getItem('user'));
+  // const role = storedUser?.role;
 
   return (
     <div className="hidden lg:flex flex-col w-64 h-screen bg-indigo-950 text-white shadow-lg fixed">
@@ -121,13 +121,13 @@ const Sidebar = () => {
         <SidebarLink to="/dashboard" icon={<Home size={18} />} label="Dashboard" />
 
         {/* Only show Users link when admin */}
-        {role === 'Admin' && (
+        {/* {role === 'Admin' && ( */}
           <SidebarLink to="/usermanage" icon={<User size={18} />} label="Users" />
-        )}
+        {/* )} */}
 
         <SidebarLink to="/reports" icon={<BarChart2 size={18} />} label="Reports" />
-        <SidebarLink to="/security" icon={<Shield size={18} />} label="Enter Package Details" />
-        <SidebarLink to="/settings" icon={<ScanBarcode size={18} />} label="Scan Barcode" />
+        <SidebarLink to="/BarCodeScanningTips" icon={<Shield size={18} />} label="Enter Package Details" />
+        <SidebarLink to="/BarCodeWelcomePage" icon={<ScanBarcode size={18} />} label="Scan Barcode" />
       </nav>
 
       <div className="px-4 py-4 mt-auto">
